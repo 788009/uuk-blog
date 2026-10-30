@@ -1,14 +1,74 @@
 [
     {
-        "name": "Riven Pilgrimage",
-        "artists": "rejection / Supire / Eili",
-        "category": "其他歌",
-        "date": "2026-10-16"
+        "name": "夢の終わりに",
+        "artists": "とむ少佐 / hotaru sounds / しほ",
+        "category": "日语歌/1",
+        "date": "2026-10-30"
+    },
+    {
+        "name": "宝物になった日",
+        "artists": "麻枝准 / MANYO / やなぎなぎ",
+        "category": "日语歌/1",
+        "date": "2026-10-30"
+    },
+    {
+        "name": "終の祈り",
+        "artists": "rionos",
+        "category": "日语歌/1",
+        "date": "2026-10-30"
+    },
+    {
+        "name": "Long for...",
+        "artists": "瀬名 / 伊福部武史",
+        "category": "日语歌/1",
+        "date": "2026-10-29"
+    },
+    {
+        "name": "Piece of Mind (feat. 藍月なくる)",
+        "artists": "ハム / 藍月なくる",
+        "category": "日语歌/1",
+        "date": "2026-10-29"
+    },
+    {
+        "name": "sing a song",
+        "artists": "中山マミ / 伊福部武史 / 山村響",
+        "category": "日语歌/1",
+        "date": "2026-10-29"
+    },
+    {
+        "name": "これから～うたとピアノ～",
+        "artists": "坂本真綾",
+        "category": "日语歌/1",
+        "date": "2026-10-29"
+    },
+    {
+        "name": "トレイル (Trail)",
+        "artists": "mamenoi",
+        "category": "日语歌/1",
+        "date": "2026-10-29"
+    },
+    {
+        "name": "Melodiniq (long)",
+        "artists": "onoken / owl*tree",
+        "category": "纯音乐/1",
+        "date": "2026-10-27"
+    },
+    {
+        "name": "Melodiniq",
+        "artists": "onoken / owl＊tree",
+        "category": "纯音乐/1",
+        "date": "2026-10-18"
     },
     {
         "name": "Ember",
         "artists": "Powerless / siqlo / Tia",
         "category": "日语歌/1",
+        "date": "2026-10-17"
+    },
+    {
+        "name": "Riven Pilgrimage",
+        "artists": "rejection / Supire / eili",
+        "category": "其他歌",
         "date": "2026-10-16"
     },
     {
@@ -30,8 +90,8 @@
         "date": "2026-10-10"
     },
     {
-        "name": "コネクト",
-        "artists": "ClariS",
+        "name": "コネクト (Connect)",
+        "artists": "渡辺翔 / 湯浅篤 / ClariS",
         "category": "日语歌/1",
         "date": "2026-10-10"
     },
@@ -54,8 +114,8 @@
         "date": "2026-10-05"
     },
     {
-        "name": "エテルネル",
-        "artists": "sajou no hana",
+        "name": "エテルネル (Éternel)",
+        "artists": "sajou no hana / 藤原彩豊 / 湯浅篤",
         "category": "日语歌/1",
         "date": "2026-10-05"
     },
@@ -739,7 +799,7 @@
     },
     {
         "name": "月に沈む",
-        "artists": "Omochi / 可不",
+        "artists": "omochi / 可不",
         "category": "日语歌/2",
         "date": "2025-09-01"
     },
@@ -1639,7 +1699,7 @@
     },
     {
         "name": "時の魔法",
-        "artists": "須谷尚子 / 下川直哉 / 小木曽雪菜",
+        "artists": "須谷尚子 / 下川直哉 / 米澤円",
         "category": "日语歌/1",
         "date": "2024-11-27"
     },
@@ -1789,13 +1849,13 @@
     },
     {
         "name": "POWDER SNOW feat. 冬馬かずさ",
-        "artists": "須谷尚子 / 下川直哉 / 冬馬かずさ",
+        "artists": "須谷尚子 / 下川直哉 / 生天目仁美",
         "category": "日语歌/1",
         "date": "2024-10-29"
     },
     {
         "name": "POWDER SNOW feat. 小木曽雪菜",
-        "artists": "須谷尚子 / 下川直哉 / 小木曽雪菜",
+        "artists": "須谷尚子 / 下川直哉 / 米澤円",
         "category": "日语歌/1",
         "date": "2024-10-29"
     },
@@ -1849,13 +1909,13 @@
     },
     {
         "name": "WHITE ALBUM feat. 冬馬かずさ",
-        "artists": "須谷尚子 / 石川真也 / 松岡純也 / 冬馬かずさ",
+        "artists": "須谷尚子 / 石川真也 / 松岡純也 / 生天目仁美",
         "category": "日语歌/1",
         "date": "2024-10-24"
     },
     {
         "name": "WHITE ALBUM feat. 小木曽雪菜",
-        "artists": "須谷尚子 / 石川真也 / 松岡純也 / 小木曽雪菜",
+        "artists": "須谷尚子 / 石川真也 / 松岡純也 / 米澤円",
         "category": "日语歌/1",
         "date": "2024-10-24"
     },
@@ -1879,7 +1939,7 @@
     },
     {
         "name": "After All ～綴る想い～ feat. 冬馬かずさ",
-        "artists": "未海 / 石川真也 / 衣笠道雄 / 冬馬かずさ",
+        "artists": "未海 / 石川真也 / 衣笠道雄 / 生天目仁美",
         "category": "日语歌/1",
         "date": "2024-10-16"
     },
@@ -1897,7 +1957,7 @@
     },
     {
         "name": "Infinite Strife,",
-        "artists": "siromaru / BlackY / Yooh",
+        "artists": "BlackYooh / siromaru",
         "category": "纯音乐/1",
         "date": "2024-10-16"
     },
@@ -2755,7 +2815,7 @@
     },
     {
         "name": "ネヴァモア (Nevermore)",
-        "artists": "sasakure.UK / lasah",
+        "artists": "sasalasa",
         "category": "英文歌",
         "date": "2024-02-20"
     },
@@ -3523,7 +3583,7 @@
     },
     {
         "name": "Pentiment",
-        "artists": "Nothing But Requiem with Museo",
+        "artists": "Nothing But Requiem / Museo",
         "category": "纯音乐/1",
         "date": "2023-02-23"
     },
@@ -3553,7 +3613,7 @@
     },
     {
         "name": "ALIVE",
-        "artists": "ClariS",
+        "artists": "重永亮介 / ClariS",
         "category": "日语歌/1",
         "date": "2023-01-15"
     },
@@ -3667,7 +3727,7 @@
     },
     {
         "name": "Heaven’s falling down",
-        "artists": "sana (sajou no hana)",
+        "artists": "藤林聖子 / 菅野祐悟 / sajou no hana",
         "category": "日语歌/1",
         "date": "2022-12-11"
     },
