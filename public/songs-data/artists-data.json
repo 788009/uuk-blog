@@ -192,6 +192,14 @@
         "dateSD": 167.2
     },
     {
+        "artist": "onoken",
+        "count": 8,
+        "songs": "- A Moon in a Dream (feat. Sennzai)\n- Last\n- Last丨Eternity\n- Last丨Moment\n- Melodiniq\n- Melodiniq (long)\n- felys (final remix)\n- 雨に祈りを\n",
+        "earliestDate": "2022-07-19",
+        "latestDate": "2026-10-30",
+        "dateSD": 700.49
+    },
+    {
         "artist": "松本文紀",
         "count": 8,
         "songs": "- Dear Moments\n- 夜の向日葵\n- 小さな旋律\n- 暖かな時間\n- 空気力学少女と少年の詩\n- 空気力学少女と少年の詩 -Piano Ver.-\n- 空気力学少女と少年の詩-PianoVocalVer-\n- 親愛なるあの日々へ\n",
@@ -216,12 +224,12 @@
         "dateSD": 235.06
     },
     {
-        "artist": "onoken",
+        "artist": "Sennzai",
         "count": 7,
-        "songs": "- Last\n- Last丨Eternity\n- Last丨Moment\n- Melodiniq\n- Melodiniq (long)\n- felys (final remix)\n- 雨に祈りを\n",
-        "earliestDate": "2022-07-19",
-        "latestDate": "2026-10-27",
-        "dateSD": 683.95
+        "songs": "- A Moon in a Dream (feat. Sennzai)\n- Innocence\n- Lost Desire\n- Rugie\n- Seclusion (feat. Sennzai)\n- The Angel's Message (feat. Sennzai)\n- 花と、雪と、ドラムンベース\n",
+        "earliestDate": "2022-03-23",
+        "latestDate": "2026-10-30",
+        "dateSD": 469.19
     },
     {
         "artist": "v flower",
@@ -358,14 +366,6 @@
         "earliestDate": "2023-05-20",
         "latestDate": "2025-04-06",
         "dateSD": 238.69
-    },
-    {
-        "artist": "Sennzai",
-        "count": 6,
-        "songs": "- Innocence\n- Lost Desire\n- Rugie\n- Seclusion (feat. Sennzai)\n- The Angel's Message (feat. Sennzai)\n- 花と、雪と、ドラムンベース\n",
-        "earliestDate": "2022-03-23",
-        "latestDate": "2024-10-16",
-        "dateSD": 329.52
     },
     {
         "artist": "Famishin",
