@@ -18,9 +18,31 @@ export const defaultMarkdownTheme = {
 const md = new MarkdownIt({ breaks: true });
 
 export default function MarkdownPopoverCell({ info }) {
-	const value = info.getValue();
+	const rawValue = info.getValue();
 	const meta = info.column.columnDef.meta || {};
-	const { buttonText = "Details", icon } = meta;
+	const { buttonText = "Details", icon, style: columnStyle } = meta;
+
+	// Extract content and row-level style from cell value or row object
+	const { content, rowStyle } = useMemo(() => {
+		if (rawValue && typeof rawValue === "object") {
+			return {
+				content:
+					rawValue.content ??
+					rawValue.text ??
+					rawValue.markdown ??
+					rawValue.value ??
+					"",
+				rowStyle: rawValue.style || "",
+			};
+		}
+		return {
+			content: rawValue || "",
+			rowStyle:
+				info.row?.original?.style ||
+				info.row?.original?.[`${info.column.id}Style`] ||
+				"",
+		};
+	}, [rawValue, info.row?.original, info.column.id]);
 
 	// Receive plugin-specific theme passed via meta; otherwise, use the default theme
 	const theme = meta.theme || defaultMarkdownTheme;
@@ -35,10 +57,10 @@ export default function MarkdownPopoverCell({ info }) {
 
 	// Sanitize rendered Markdown for security
 	const htmlContent = useMemo(() => {
-		if (!value) return "";
-		const rawHtml = md.render(value);
-		return DOMPurify.sanitize(rawHtml);
-	}, [value]);
+		if (!content) return "";
+		const rawHtml = md.render(content);
+		return DOMPurify.sanitize(rawHtml, { ADD_TAGS: ["style"] });
+	}, [content]);
 
 	// Handle icon rendering logic
 	const renderIcon = () => {
@@ -63,7 +85,7 @@ export default function MarkdownPopoverCell({ info }) {
 		);
 	};
 
-	if (!value) return <span className="opacity-50">-</span>;
+	if (!content) return <span className="opacity-50">-</span>;
 
 	return (
 		<Popover>
@@ -76,8 +98,14 @@ export default function MarkdownPopoverCell({ info }) {
 
 			<PopoverContent positionClass={positionClass}>
 				<div className="min-w-[240px] max-w-[320px] p-4 text-sm max-h-[60vh] overflow-y-auto custom-scrollbar">
+					{columnStyle && (
+						<style>{`.markdown-popover-content { ${columnStyle} }`}</style>
+					)}
+					{rowStyle && (
+						<style>{`.markdown-popover-content { ${rowStyle} }`}</style>
+					)}
 					<div
-						className="prose prose-sm dark:prose-invert max-w-none [&>ul]:m-0 [&>ul]:pl-4 [&>ul>li]:my-1"
+						className="markdown-popover-content prose prose-sm dark:prose-invert max-w-none [&>ul]:m-0 [&>ul]:pl-4 [&>ul>li]:my-1"
 						// Use sanitized HTML
 						// biome-ignore lint/security/noDangerouslySetInnerHtml: icon is sanitized by isomorphic-dompurify
 						dangerouslySetInnerHTML={{ __html: htmlContent }}
