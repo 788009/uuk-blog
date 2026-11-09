@@ -235,6 +235,9 @@ Start-Process chrome -ArgumentList "--remote-debugging-port=9222", "--user-data-
 
 #### 解决方案
 
+> - **2026.11.8 更新**：使用 [Hitode](https://github.com/hitode-project/hitode) 可以游玩，且播放 OP 画面正常也有声音，具体版本为 [0.2.6](https://github.com/hitode-project/hitode/releases/tag/v0.2.6)。
+>   - 发生过一次闪退，原因不明。
+
 修改容器参数如下（加粗为非默认）：
 - Graphic Driver
     - Vulkan: **Vortek**
