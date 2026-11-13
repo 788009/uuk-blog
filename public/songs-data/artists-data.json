@@ -17,11 +17,19 @@
     },
     {
         "artist": "麻枝准",
-        "count": 19,
-        "songs": "- After You Sleep\n- Brave Song\n- CANOE\n- Saya's Song\n- Sea, You & Me\n- Sea, You & Me (Symphonic)\n- Sea, You Next\n- Sea, Your Memory\n- White Spell\n- ポケットをふくらませて\n- ポケットをふくらませて (Symphonic)\n- ポケットをふくらませて ～Sea, you again～\n- 一番の宝物 (Original Version)\n- 宝物になった日\n- 小さなてのひら\n- 小説家とパイロットの物語\n- 時を刻む唄\n- 空に光る\n- 鳥の詩\n",
+        "count": 21,
+        "songs": "- After You Sleep\n- Brave Song\n- CANOE\n- Saya's Song\n- Sea, You & Me\n- Sea, You & Me (Symphonic)\n- Sea, You Next\n- Sea, Your Memory\n- White Spell\n- ポケットをふくらませて\n- ポケットをふくらませて (Symphonic)\n- ポケットをふくらませて ～Sea, you again～\n- 一番の宝物 (Original Version)\n- 宝物になった日\n- 小さなてのひら\n- 小説家とパイロットの物語\n- 時を刻む唄\n- 空に光る\n- 遥か彼方\n- 雪の降らない星\n- 鳥の詩\n",
         "earliestDate": "2024-02-11",
-        "latestDate": "2026-10-30",
-        "dateSD": 229.97
+        "latestDate": "2026-11-12",
+        "dateSD": 255.07
+    },
+    {
+        "artist": "折戸伸治",
+        "count": 16,
+        "songs": "- Adventure for Black\n- Childish White\n- Departure!\n- アスタロア (Asterlore)\n- アルカテイル (ALKA Tale)\n- アルカテイル -recall-\n- アルカテイル -story-\n- 夏の子守歌\n- 夏休みの過ごし方\n- 恋文\n- 星の舟\n- 比翼の蝶たち\n- 羽のゆりかご\n- 羽のゆりかご (Symphonic)\n- 蝉時雨の隙間に…\n- 鳥の詩\n",
+        "earliestDate": "2024-02-11",
+        "latestDate": "2026-11-12",
+        "dateSD": 178.92
     },
     {
         "artist": "Laur",
@@ -30,14 +38,6 @@
         "earliestDate": "2022-03-23",
         "latestDate": "2026-05-18",
         "dateSD": 446.25
-    },
-    {
-        "artist": "折戸伸治",
-        "count": 15,
-        "songs": "- Adventure for Black\n- Childish White\n- Departure!\n- アスタロア (Asterlore)\n- アルカテイル (ALKA Tale)\n- アルカテイル -recall-\n- アルカテイル -story-\n- 夏の子守歌\n- 夏休みの過ごし方\n- 恋文\n- 比翼の蝶たち\n- 羽のゆりかご\n- 羽のゆりかご (Symphonic)\n- 蝉時雨の隙間に…\n- 鳥の詩\n",
-        "earliestDate": "2024-02-11",
-        "latestDate": "2025-07-22",
-        "dateSD": 123.06
     },
     {
         "artist": "sasakure.UK",
@@ -62,6 +62,14 @@
         "earliestDate": "2025-04-23",
         "latestDate": "2026-02-05",
         "dateSD": 105.61
+    },
+    {
+        "artist": "MANYO",
+        "count": 13,
+        "songs": "- White Spell\n- a memories for us feat.“Day’s”\n- キミと歩く夕暮れ\n- 宝物になった日\n- 小説家とパイロットの物語\n- 恋文\n- 星の奏でる歌 feat. 椎名かがり\n- 星の奏でる歌 feat. 椎名まゆり&椎名かがり\n- 春の日差しを浴びながら\n- 空は晴れ晴れココロも晴れ晴れ\n\n**mamenoi**\n- トレイル (Trail)\n- 旅の終わり\n- 青色灯\n",
+        "earliestDate": "2025-04-20",
+        "latestDate": "2026-11-12",
+        "dateSD": 193.66
     },
     {
         "artist": "削除",
@@ -94,14 +102,6 @@
         "earliestDate": "2024-07-29",
         "latestDate": "2026-03-08",
         "dateSD": 142.9
-    },
-    {
-        "artist": "MANYO",
-        "count": 11,
-        "songs": "- White Spell\n- a memories for us feat.“Day’s”\n- キミと歩く夕暮れ\n- 宝物になった日\n- 小説家とパイロットの物語\n- 恋文\n- 星の奏でる歌 feat. 椎名かがり\n- 星の奏でる歌 feat. 椎名まゆり&椎名かがり\n- 春の日差しを浴びながら\n- 空は晴れ晴れココロも晴れ晴れ\n\n**mamenoi**\n- トレイル (Trail)\n",
-        "earliestDate": "2025-04-20",
-        "latestDate": "2026-10-30",
-        "dateSD": 191.53
     },
     {
         "artist": "香椎モイミ",
@@ -160,6 +160,14 @@
         "dateSD": 166.17
     },
     {
+        "artist": "松本文紀",
+        "count": 9,
+        "songs": "- Dear Moments\n- 夜の向日葵\n- 小さな旋律\n- 暖かな時間\n- 櫻ノ詩\n- 空気力学少女と少年の詩\n- 空気力学少女と少年の詩 -Piano Ver.-\n- 空気力学少女と少年の詩-PianoVocalVer-\n- 親愛なるあの日々へ\n",
+        "earliestDate": "2024-12-17",
+        "latestDate": "2026-11-12",
+        "dateSD": 277.4
+    },
+    {
         "artist": "三輪学",
         "count": 9,
         "songs": "- a memories for us feat.“Day’s”\n- キミと歩く夕暮れ\n- スローライフに憧れて\n- 優しい風が吹くあの場所で\n- 寂しい夜\n- 春の日差しを浴びながら\n- 未来へ踏み出す一歩\n- 空は晴れ晴れココロも晴れ晴れ\n- 膝枕で過ごす放課後\n",
@@ -192,20 +200,20 @@
         "dateSD": 167.2
     },
     {
+        "artist": "やなぎなぎ",
+        "count": 8,
+        "songs": "- White Spell\n- 宝物になった日\n- 恋文\n- 雪の降らない星\n\n**mamenoi**\n- トレイル (Trail)\n- 旅の終わり\n- 青色灯\n\n**CorLeonis**\n- 嘘月\n",
+        "earliestDate": "2025-02-08",
+        "latestDate": "2026-11-12",
+        "dateSD": 254.71
+    },
+    {
         "artist": "onoken",
         "count": 8,
-        "songs": "- A Moon in a Dream (feat. Sennzai)\n- Last\n- Last丨Eternity\n- Last丨Moment\n- Melodiniq\n- Melodiniq (long)\n- felys (final remix)\n- 雨に祈りを\n",
+        "songs": "- Last\n- Last丨Eternity\n- Last丨Moment\n- Melodiniq\n- Melodiniq (long)\n- felys (final remix)\n- 絵空の月 (feat. Sennzai)\n- 雨に祈りを\n",
         "earliestDate": "2022-07-19",
         "latestDate": "2026-10-30",
         "dateSD": 700.49
-    },
-    {
-        "artist": "松本文紀",
-        "count": 8,
-        "songs": "- Dear Moments\n- 夜の向日葵\n- 小さな旋律\n- 暖かな時間\n- 空気力学少女と少年の詩\n- 空気力学少女と少年の詩 -Piano Ver.-\n- 空気力学少女と少年の詩-PianoVocalVer-\n- 親愛なるあの日々へ\n",
-        "earliestDate": "2024-12-17",
-        "latestDate": "2026-07-13",
-        "dateSD": 272.49
     },
     {
         "artist": "星界",
@@ -224,9 +232,17 @@
         "dateSD": 235.06
     },
     {
+        "artist": "ryo",
+        "count": 7,
+        "songs": "- Last Song\n- メルト (Melt)\n- ワールドイズマイン\n\n**EGOIST**\n- Departures ~あなたにおくるアイの歌~\n- Euterpe\n\n**ryo (supercell)**\n- 夏の大三角\n- 風の吹く丘\n",
+        "earliestDate": "2021-02-28",
+        "latestDate": "2026-11-12",
+        "dateSD": 714.29
+    },
+    {
         "artist": "Sennzai",
         "count": 7,
-        "songs": "- A Moon in a Dream (feat. Sennzai)\n- Innocence\n- Lost Desire\n- Rugie\n- Seclusion (feat. Sennzai)\n- The Angel's Message (feat. Sennzai)\n- 花と、雪と、ドラムンベース\n",
+        "songs": "- Innocence\n- Lost Desire\n- Rugie\n- Seclusion (feat. Sennzai)\n- The Angel's Message (feat. Sennzai)\n- 絵空の月 (feat. Sennzai)\n- 花と、雪と、ドラムンベース\n",
         "earliestDate": "2022-03-23",
         "latestDate": "2026-10-30",
         "dateSD": 469.19
@@ -288,6 +304,14 @@
         "dateSD": 8.05
     },
     {
+        "artist": "SCA-自",
+        "count": 6,
+        "songs": "- ナグルファルの船上にて\n- 櫻ノ詩\n- 神と旋律\n- 空気力学少女と少年の詩\n- 空気力学少女と少年の詩-PianoVocalVer-\n- 鏡の世界には私しかいない-another version-\n",
+        "earliestDate": "2026-07-13",
+        "latestDate": "2026-11-12",
+        "dateSD": 45.47
+    },
+    {
         "artist": "ak+q",
         "count": 6,
         "songs": "- Axium Crisis\n- Axium Divergence\n- Shades of Light in a Transcendent Realm\n- chronologia\n- ignotus\n- nέο κόsmo\n",
@@ -310,14 +334,6 @@
         "earliestDate": "2025-01-12",
         "latestDate": "2026-08-21",
         "dateSD": 191.54
-    },
-    {
-        "artist": "ryo (supercell)",
-        "count": 6,
-        "songs": "- メルト (Melt)\n- ワールドイズマイン\n- 夏の大三角\n- 風の吹く丘\n\n**EGOIST**\n- Departures ~あなたにおくるアイの歌~\n- Euterpe\n",
-        "earliestDate": "2021-02-28",
-        "latestDate": "2026-07-13",
-        "dateSD": 711.01
     },
     {
         "artist": "いよわ",
@@ -384,20 +400,20 @@
         "dateSD": 86.07
     },
     {
+        "artist": "Lia",
+        "count": 5,
+        "songs": "- Saya's Song\n- メテオ（流星） feat. Lia\n- 星の舟\n- 時を刻む唄\n- 鳥の詩\n",
+        "earliestDate": "2024-02-11",
+        "latestDate": "2026-11-12",
+        "dateSD": 360.96
+    },
+    {
         "artist": "rionos",
         "count": 5,
         "songs": "- After You Sleep\n- ウィアートル（旅人）\n- ポケットをふくらませて\n- ポケットをふくらませて ～Sea, you again～\n- 終の祈り\n",
         "earliestDate": "2025-02-08",
         "latestDate": "2026-10-30",
         "dateSD": 226.59
-    },
-    {
-        "artist": "やなぎなぎ",
-        "count": 5,
-        "songs": "- White Spell\n- 宝物になった日\n- 恋文\n\n**mamenoi**\n- トレイル (Trail)\n\n**CorLeonis**\n- 嘘月\n",
-        "earliestDate": "2025-02-08",
-        "latestDate": "2026-10-30",
-        "dateSD": 272.31
     },
     {
         "artist": "藍月なくる",
@@ -414,14 +430,6 @@
         "earliestDate": "2024-02-20",
         "latestDate": "2026-10-10",
         "dateSD": 351.75
-    },
-    {
-        "artist": "SCA-自",
-        "count": 5,
-        "songs": "- ナグルファルの船上にて\n- 神と旋律\n- 空気力学少女と少年の詩\n- 空気力学少女と少年の詩-PianoVocalVer-\n- 鏡の世界には私しかいない-another version-\n",
-        "earliestDate": "2026-07-13",
-        "latestDate": "2026-07-13",
-        "dateSD": 0.0
     },
     {
         "artist": "KOKIA",
@@ -552,6 +560,14 @@
         "dateSD": 240.27
     },
     {
+        "artist": "真崎エリカ",
+        "count": 4,
+        "songs": "- Remember\n- Reply\n- ひこうき雲の向こう側へ\n- 感情グラス\n",
+        "earliestDate": "2026-02-23",
+        "latestDate": "2026-11-12",
+        "dateSD": 106.97
+    },
+    {
         "artist": "永見竜生",
         "count": 4,
         "songs": "**ANANT-GARDE EYES**\n- Brave Song\n- CANOE\n- 一番の宝物 (Original Version)\n- 時を刻む唄\n",
@@ -622,14 +638,6 @@
         "earliestDate": "2024-02-04",
         "latestDate": "2025-07-24",
         "dateSD": 201.55
-    },
-    {
-        "artist": "Lia",
-        "count": 4,
-        "songs": "- Saya's Song\n- メテオ（流星） feat. Lia\n- 時を刻む唄\n- 鳥の詩\n",
-        "earliestDate": "2024-02-11",
-        "latestDate": "2025-07-22",
-        "dateSD": 231.6
     },
     {
         "artist": "堀江晶太",
@@ -720,6 +728,14 @@
         "dateSD": 173.25
     },
     {
+        "artist": "mamenoi",
+        "count": 3,
+        "songs": "- トレイル (Trail)\n- 旅の終わり\n- 青色灯\n",
+        "earliestDate": "2026-10-29",
+        "latestDate": "2026-11-12",
+        "dateSD": 6.6
+    },
+    {
         "artist": "sajou no hana",
         "count": 3,
         "songs": "- Heaven’s falling down\n- エテルネル (Éternel)\n- 青嵐のあとで\n",
@@ -742,6 +758,22 @@
         "earliestDate": "2024-11-27",
         "latestDate": "2025-03-20",
         "dateSD": 53.27
+    },
+    {
+        "artist": "chelly",
+        "count": 3,
+        "songs": "- Last Song\n\n**EGOIST**\n- Departures ~あなたにおくるアイの歌~\n- Euterpe\n",
+        "earliestDate": "2023-08-21",
+        "latestDate": "2026-11-12",
+        "dateSD": 516.51
+    },
+    {
+        "artist": "はな",
+        "count": 3,
+        "songs": "- 櫻ノ詩\n- 空気力学少女と少年の詩\n- 空気力学少女と少年の詩-PianoVocalVer-\n",
+        "earliestDate": "2026-07-13",
+        "latestDate": "2026-11-12",
+        "dateSD": 57.51
     },
     {
         "artist": "Powerless",
@@ -814,14 +846,6 @@
         "earliestDate": "2025-05-25",
         "latestDate": "2026-06-02",
         "dateSD": 171.31
-    },
-    {
-        "artist": "真崎エリカ",
-        "count": 3,
-        "songs": "- Remember\n- Reply\n- 感情グラス\n",
-        "earliestDate": "2026-02-23",
-        "latestDate": "2026-05-24",
-        "dateSD": 42.43
     },
     {
         "artist": "IA",
@@ -1040,6 +1064,14 @@
         "dateSD": 682.0
     },
     {
+        "artist": "ryo (supercell)",
+        "count": 2,
+        "songs": "- 夏の大三角\n- 風の吹く丘\n",
+        "earliestDate": "2026-07-13",
+        "latestDate": "2026-07-13",
+        "dateSD": 0.0
+    },
+    {
         "artist": "V.I.P",
         "count": 2,
         "songs": "- 機械の声 feat. V.I.P\n- 機械の声 feat. V.W.P & V.I.P\n",
@@ -1078,6 +1110,22 @@
         "earliestDate": "2022-07-18",
         "latestDate": "2023-02-23",
         "dateSD": 110.0
+    },
+    {
+        "artist": "technoplanet",
+        "count": 2,
+        "songs": "- Antikythera\n- ghost in my place\n",
+        "earliestDate": "2026-10-07",
+        "latestDate": "2026-11-12",
+        "dateSD": 18.0
+    },
+    {
+        "artist": "二村学",
+        "count": 2,
+        "songs": "- ひこうき雲の向こう側へ\n- 口笛で愛は歌えない\n",
+        "earliestDate": "2025-08-28",
+        "latestDate": "2026-11-12",
+        "dateSD": 220.5
     },
     {
         "artist": "ハム",
@@ -1174,14 +1222,6 @@
         "earliestDate": "2026-08-13",
         "latestDate": "2026-08-16",
         "dateSD": 1.5
-    },
-    {
-        "artist": "はな",
-        "count": 2,
-        "songs": "- 空気力学少女と少年の詩\n- 空気力学少女と少年の詩-PianoVocalVer-\n",
-        "earliestDate": "2026-07-13",
-        "latestDate": "2026-07-13",
-        "dateSD": 0.0
     },
     {
         "artist": "森藤晶司",
@@ -1632,14 +1672,6 @@
         "dateSD": 3.5
     },
     {
-        "artist": "chelly",
-        "count": 2,
-        "songs": "**EGOIST**\n- Departures ~あなたにおくるアイの歌~\n- Euterpe\n",
-        "earliestDate": "2023-08-21",
-        "latestDate": "2024-02-29",
-        "dateSD": 96.0
-    },
-    {
         "artist": "ずんだもん",
         "count": 2,
         "songs": "- のだ\n- ネ土会ェ貝南犬☆カゞんIよ″るノDA!!\n",
@@ -1824,14 +1856,6 @@
         "dateSD": 16.5
     },
     {
-        "artist": "mamenoi",
-        "count": 1,
-        "songs": "- トレイル (Trail)\n",
-        "earliestDate": "2026-10-29",
-        "latestDate": "2026-10-29",
-        "dateSD": 0.0
-    },
-    {
         "artist": "隣の庭は青い",
         "count": 1,
         "songs": "- 翠杜\n",
@@ -1909,6 +1933,38 @@
         "songs": "- STYX HELIX\n",
         "earliestDate": "2021-07-16",
         "latestDate": "2021-07-16",
+        "dateSD": 0.0
+    },
+    {
+        "artist": "Rita",
+        "count": 1,
+        "songs": "- 遥か彼方\n",
+        "earliestDate": "2026-11-12",
+        "latestDate": "2026-11-12",
+        "dateSD": 0.0
+    },
+    {
+        "artist": "Team-OZ",
+        "count": 1,
+        "songs": "- ひこうき雲の向こう側へ\n",
+        "earliestDate": "2026-11-12",
+        "latestDate": "2026-11-12",
+        "dateSD": 0.0
+    },
+    {
+        "artist": "丘野塔也",
+        "count": 1,
+        "songs": "- 星の舟\n",
+        "earliestDate": "2026-11-12",
+        "latestDate": "2026-11-12",
+        "dateSD": 0.0
+    },
+    {
+        "artist": "井内啓二",
+        "count": 1,
+        "songs": "- 雪の降らない星\n",
+        "earliestDate": "2026-11-12",
+        "latestDate": "2026-11-12",
         "dateSD": 0.0
     },
     {
@@ -2045,14 +2101,6 @@
         "songs": "- and I'm home\n",
         "earliestDate": "2026-10-10",
         "latestDate": "2026-10-10",
-        "dateSD": 0.0
-    },
-    {
-        "artist": "technoplanet",
-        "count": 1,
-        "songs": "- Antikythera\n",
-        "earliestDate": "2026-10-07",
-        "latestDate": "2026-10-07",
         "dateSD": 0.0
     },
     {
@@ -2683,14 +2731,6 @@
         "artist": "cybermiso",
         "count": 1,
         "songs": "- corps-sans-organes (Extended ver.)\n",
-        "earliestDate": "2025-08-28",
-        "latestDate": "2025-08-28",
-        "dateSD": 0.0
-    },
-    {
-        "artist": "二村学",
-        "count": 1,
-        "songs": "- 口笛で愛は歌えない\n",
         "earliestDate": "2025-08-28",
         "latestDate": "2025-08-28",
         "dateSD": 0.0

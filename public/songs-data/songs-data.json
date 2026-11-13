@@ -1,9 +1,57 @@
 [
     {
-        "name": "A Moon in a Dream (feat. Sennzai)",
-        "artists": "onoken / Sennzai",
+        "name": "Last Song",
+        "artists": "ryo / chelly",
         "category": "日语歌/1",
-        "date": "2026-10-30"
+        "date": "2026-11-12"
+    },
+    {
+        "name": "ひこうき雲の向こう側へ",
+        "artists": "Team-OZ / 二村学 / 真崎エリカ",
+        "category": "日语歌/1",
+        "date": "2026-11-12"
+    },
+    {
+        "name": "旅の終わり",
+        "artists": "mamenoi",
+        "category": "日语歌/1",
+        "date": "2026-11-12"
+    },
+    {
+        "name": "星の舟",
+        "artists": "丘野塔也 / 折戸伸治 / Lia",
+        "category": "日语歌/1",
+        "date": "2026-11-12"
+    },
+    {
+        "name": "櫻ノ詩",
+        "artists": "SCA-自 / 松本文紀 / はな",
+        "category": "日语歌/1",
+        "date": "2026-11-12"
+    },
+    {
+        "name": "遥か彼方",
+        "artists": "麻枝准 / Rita",
+        "category": "日语歌/1",
+        "date": "2026-11-12"
+    },
+    {
+        "name": "雪の降らない星",
+        "artists": "麻枝准 / 井内啓二 / やなぎなぎ",
+        "category": "日语歌/1",
+        "date": "2026-11-12"
+    },
+    {
+        "name": "青色灯",
+        "artists": "mamenoi",
+        "category": "日语歌/1",
+        "date": "2026-11-12"
+    },
+    {
+        "name": "ghost in my place",
+        "artists": "technoplanet",
+        "category": "纯音乐/1",
+        "date": "2026-11-12"
     },
     {
         "name": "夢の終わりに",
@@ -20,6 +68,12 @@
     {
         "name": "終の祈り",
         "artists": "rionos",
+        "category": "日语歌/1",
+        "date": "2026-10-30"
+    },
+    {
+        "name": "絵空の月 (feat. Sennzai)",
+        "artists": "onoken / Sennzai",
         "category": "日语歌/1",
         "date": "2026-10-30"
     },
@@ -601,7 +655,7 @@
     },
     {
         "name": "メルト (Melt)",
-        "artists": "ryo (supercell) / 初音ミク",
+        "artists": "ryo / 初音ミク",
         "category": "日语歌/2",
         "date": "2026-02-23"
     },
@@ -4219,7 +4273,7 @@
     },
     {
         "name": "ワールドイズマイン",
-        "artists": "ryo (supercell) / 初音ミク",
+        "artists": "ryo / 初音ミク",
         "category": "日语歌/2",
         "date": "2021-02-28"
     },
