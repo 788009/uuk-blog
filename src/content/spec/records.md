@@ -4,6 +4,7 @@
 
 - [歌单](/records/songs/)
 - [Galgame](/records/galgame/)
+- [动漫](/records/anime/)
 - [学习笔记](/records/notes/)
 - [Ideas](/records/ideas/)
 - [疑难杂症](/records/troubleshooting/)
