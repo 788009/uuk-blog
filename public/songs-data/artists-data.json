@@ -32,6 +32,14 @@
         "dateSD": 178.92
     },
     {
+        "artist": "削除",
+        "count": 15,
+        "songs": "- 7thSense\n- Abyssgazer\n- Altale\n- Arcana Eden\n- Destr0yer\n- Distorted Fate\n- Distorted Fate (Extended)\n- Fracture Ray\n- Glitched Universe\n- Kronos\n- NotToNotice();\n- PANDORA PARADOXXX\n- Shady Shady [Sunset]\n- ShadyShady\n- 怪獣になりたい\n",
+        "earliestDate": "2022-12-28",
+        "latestDate": "2026-11-28",
+        "dateSD": 475.76
+    },
+    {
         "artist": "Laur",
         "count": 15,
         "songs": "- Arcana Eden\n- Arghena\n- Collapse (feat. 藍月なくる)\n- Glacier\n- Grievous Lady (Full ver.)\n- Latent Kingdom\n- Lost Civilization\n- PRAGMATISM\n- PRAGMATISM -RESURRECTION-\n- Seclusion (feat. Sennzai)\n- The Abyss of Despair (feat. 藍月なくる)\n- The Angel's Message (feat. Sennzai)\n- Vindication\n- Vindication (Extended Mix)\n- その花は世界を紡ぐ\n",
@@ -70,14 +78,6 @@
         "earliestDate": "2025-04-20",
         "latestDate": "2026-11-12",
         "dateSD": 193.66
-    },
-    {
-        "artist": "削除",
-        "count": 13,
-        "songs": "- 7thSense\n- Abyssgazer\n- Altale\n- Arcana Eden\n- Destr0yer\n- Distorted Fate\n- Distorted Fate (Extended)\n- Fracture Ray\n- Glitched Universe\n- Kronos\n- NotToNotice();\n- PANDORA PARADOXXX\n- 怪獣になりたい\n",
-        "earliestDate": "2022-12-28",
-        "latestDate": "2025-10-22",
-        "dateSD": 295.24
     },
     {
         "artist": "鏡音リン",
@@ -200,6 +200,14 @@
         "dateSD": 167.2
     },
     {
+        "artist": "志倉千代丸",
+        "count": 8,
+        "songs": "- Close Your Eyes - 彩音\n- Hacking to the Gate\n- Hacking to the Gate (Symphonic)\n- LeMU ～遙かなるレムリア大陸～\n- Side Effect\n- ライア (Lyra)\n- 刻司ル十二ノ盟約\n- 夏夢ノイジー\n",
+        "earliestDate": "2022-08-26",
+        "latestDate": "2026-11-28",
+        "dateSD": 419.88
+    },
+    {
         "artist": "やなぎなぎ",
         "count": 8,
         "songs": "- White Spell\n- 宝物になった日\n- 恋文\n- 雪の降らない星\n\n**mamenoi**\n- トレイル (Trail)\n- 旅の終わり\n- 青色灯\n\n**CorLeonis**\n- 嘘月\n",
@@ -254,14 +262,6 @@
         "earliestDate": "2020-11-24",
         "latestDate": "2026-03-17",
         "dateSD": 554.72
-    },
-    {
-        "artist": "志倉千代丸",
-        "count": 7,
-        "songs": "- Hacking to the Gate\n- Hacking to the Gate (Symphonic)\n- LeMU ～遙かなるレムリア大陸～\n- Side Effect\n- ライア (Lyra)\n- 刻司ル十二ノ盟約\n- 夏夢ノイジー\n",
-        "earliestDate": "2022-08-26",
-        "latestDate": "2026-02-05",
-        "dateSD": 393.17
     },
     {
         "artist": "裏命",
@@ -544,6 +544,14 @@
         "dateSD": 7.28
     },
     {
+        "artist": "Empty old City",
+        "count": 4,
+        "songs": "- Astronomy\n- Buffer\n- LOSTSCAPES\n- Looma\n",
+        "earliestDate": "2024-04-14",
+        "latestDate": "2026-11-28",
+        "dateSD": 410.49
+    },
+    {
         "artist": "ANANT-GARDE EYES",
         "count": 4,
         "songs": "- Brave Song\n- CANOE\n- 一番の宝物 (Original Version)\n- 時を刻む唄\n",
@@ -558,6 +566,22 @@
         "earliestDate": "2022-05-30",
         "latestDate": "2024-02-03",
         "dateSD": 240.27
+    },
+    {
+        "artist": "Neuron",
+        "count": 4,
+        "songs": "**Empty old City**\n- Astronomy\n- Buffer\n- LOSTSCAPES\n- Looma\n",
+        "earliestDate": "2024-04-14",
+        "latestDate": "2026-11-28",
+        "dateSD": 410.49
+    },
+    {
+        "artist": "kahoca",
+        "count": 4,
+        "songs": "**Empty old City**\n- Astronomy\n- Buffer\n- LOSTSCAPES\n- Looma\n",
+        "earliestDate": "2024-04-14",
+        "latestDate": "2026-11-28",
+        "dateSD": 410.49
     },
     {
         "artist": "真崎エリカ",
@@ -744,14 +768,6 @@
         "dateSD": 899.62
     },
     {
-        "artist": "Empty old City",
-        "count": 3,
-        "songs": "- Astronomy\n- Buffer\n- Looma\n",
-        "earliestDate": "2024-04-14",
-        "latestDate": "2026-09-06",
-        "dateSD": 370.74
-    },
-    {
         "artist": "ヨルシカ",
         "count": 3,
         "songs": "- だから僕は音楽を辞めた\n- アポリア(Aporia)\n- 晴る\n",
@@ -790,22 +806,6 @@
         "earliestDate": "2021-04-09",
         "latestDate": "2026-10-10",
         "dateSD": 859.16
-    },
-    {
-        "artist": "Neuron",
-        "count": 3,
-        "songs": "**Empty old City**\n- Astronomy\n- Buffer\n- Looma\n",
-        "earliestDate": "2024-04-14",
-        "latestDate": "2026-09-06",
-        "dateSD": 370.74
-    },
-    {
-        "artist": "kahoca",
-        "count": 3,
-        "songs": "**Empty old City**\n- Astronomy\n- Buffer\n- Looma\n",
-        "earliestDate": "2024-04-14",
-        "latestDate": "2026-09-06",
-        "dateSD": 370.74
     },
     {
         "artist": "スミイ酸",
@@ -1110,6 +1110,14 @@
         "earliestDate": "2022-07-18",
         "latestDate": "2023-02-23",
         "dateSD": 110.0
+    },
+    {
+        "artist": "磯江俊道",
+        "count": 2,
+        "songs": "- Close Your Eyes - 彩音\n- Hacking to the Gate\n",
+        "earliestDate": "2025-07-07",
+        "latestDate": "2026-11-28",
+        "dateSD": 254.5
     },
     {
         "artist": "technoplanet",
@@ -1936,6 +1944,14 @@
         "dateSD": 0.0
     },
     {
+        "artist": "彩音",
+        "count": 1,
+        "songs": "- Close Your Eyes - 彩音\n",
+        "earliestDate": "2026-11-28",
+        "latestDate": "2026-11-28",
+        "dateSD": 0.0
+    },
+    {
         "artist": "Rita",
         "count": 1,
         "songs": "- 遥か彼方\n",
@@ -2122,7 +2138,7 @@
     {
         "artist": "melody.",
         "count": 1,
-        "songs": "- Close Your Eyes\n",
+        "songs": "- Close Your Eyes - melody.\n",
         "earliestDate": "2026-09-28",
         "latestDate": "2026-09-28",
         "dateSD": 0.0
@@ -2138,7 +2154,7 @@
     {
         "artist": "原田卓也",
         "count": 1,
-        "songs": "- Close Your Eyes\n",
+        "songs": "- Close Your Eyes - melody.\n",
         "earliestDate": "2026-09-28",
         "latestDate": "2026-09-28",
         "dateSD": 0.0
@@ -2891,14 +2907,6 @@
         "artist": "大島こうすけ",
         "count": 1,
         "songs": "- ライア (Lyra)\n",
-        "earliestDate": "2025-07-07",
-        "latestDate": "2025-07-07",
-        "dateSD": 0.0
-    },
-    {
-        "artist": "磯江俊道",
-        "count": 1,
-        "songs": "- Hacking to the Gate\n",
         "earliestDate": "2025-07-07",
         "latestDate": "2025-07-07",
         "dateSD": 0.0
