@@ -329,7 +329,21 @@ _worker.js
 
 #### 解决方案
 
-在该文件夹内添加 `.assetsignore`，内容为 `_worker.js`，并改为使用 wrangler 部署，在 `wrangler.jsonc` 添加 `"main": "_worker.js"`。
+改为使用 wrangler 部署，在 `wrangler.jsonc` 添加
+
+```json
+"main": "_worker.js",
+"assets": {
+	"directory": "."
+},
+```
+
+在该文件夹内添加 `.assetsignore`，内容为
+
+```
+_worker.js
+.env
+```
 
 #### 问题原因
 
