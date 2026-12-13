@@ -56,6 +56,14 @@
         "dateSD": 157.82
     },
     {
+        "artist": "MANYO",
+        "count": 14,
+        "songs": "- White Spell\n- a memories for us feat.“Day’s”\n- キミと歩く夕暮れ\n- 宝物になった日\n- 小説家とパイロットの物語\n- 恋文\n- 星の奏でる歌 feat. 椎名かがり\n- 星の奏でる歌 feat. 椎名まゆり&椎名かがり\n- 春の日差しを浴びながら\n- 永遠の楽園\n- 空は晴れ晴れココロも晴れ晴れ\n\n**mamenoi**\n- トレイル (Trail)\n- 旅の終わり\n- 青色灯\n",
+        "earliestDate": "2025-04-20",
+        "latestDate": "2026-12-12",
+        "dateSD": 194.92
+    },
+    {
         "artist": "ヰ世界情緒",
         "count": 14,
         "songs": "- ARCADIA\n- BREATHE\n- flos covered by ヰ世界情緒 at CANDY LIVE\n- かたちなきもの（无形之物）\n- シリウスの心臓\n- ラピスのお人形\n- ヰ世界の宝石譚\n- 僕らの記憶を掠わないで covered by ヰ世界情緒\n- 垂直落下 covered by ヰ世界情緒\n- 描き続けた君へ\n- 物語りのワルツ\n- 眠りゆく芽吹き\n- 蜜月アン・ドゥ・トロワ covered by ヰ世界情緒\n\n**V.W.P**\n- 機械の声 feat. V.W.P & V.I.P\n",
@@ -70,14 +78,6 @@
         "earliestDate": "2025-04-23",
         "latestDate": "2026-02-05",
         "dateSD": 105.61
-    },
-    {
-        "artist": "MANYO",
-        "count": 13,
-        "songs": "- White Spell\n- a memories for us feat.“Day’s”\n- キミと歩く夕暮れ\n- 宝物になった日\n- 小説家とパイロットの物語\n- 恋文\n- 星の奏でる歌 feat. 椎名かがり\n- 星の奏でる歌 feat. 椎名まゆり&椎名かがり\n- 春の日差しを浴びながら\n- 空は晴れ晴れココロも晴れ晴れ\n\n**mamenoi**\n- トレイル (Trail)\n- 旅の終わり\n- 青色灯\n",
-        "earliestDate": "2025-04-20",
-        "latestDate": "2026-11-12",
-        "dateSD": 193.66
     },
     {
         "artist": "鏡音リン",
@@ -1949,6 +1949,22 @@
         "songs": "- STYX HELIX\n",
         "earliestDate": "2021-07-16",
         "latestDate": "2021-07-16",
+        "dateSD": 0.0
+    },
+    {
+        "artist": "MAMI",
+        "count": 1,
+        "songs": "- 永遠の楽園\n",
+        "earliestDate": "2026-12-12",
+        "latestDate": "2026-12-12",
+        "dateSD": 0.0
+    },
+    {
+        "artist": "marie",
+        "count": 1,
+        "songs": "- 永遠の楽園\n",
+        "earliestDate": "2026-12-12",
+        "latestDate": "2026-12-12",
         "dateSD": 0.0
     },
     {
