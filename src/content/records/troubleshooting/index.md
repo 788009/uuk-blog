@@ -29,6 +29,8 @@ lang: ''
     - [Winlator 无法运行樱之诗](#winlator-无法运行樱之诗)
 - [Cloudflare](#cloudflare)
     - [Workers 手动上传文件部署不工作](#workers-手动上传文件部署不工作)
+- [安卓手机](#安卓手机)
+    - [一加 13 同时按下超过 2 个触点导致触控失效](#一加-13-同时按下超过-2-个触点导致触控失效)
 
 </details>
 
@@ -235,7 +237,7 @@ Start-Process chrome -ArgumentList "--remote-debugging-port=9222", "--user-data-
 
 #### 解决方案
 
-> - **2026.11.8 更新**：使用 [Hitode](https://github.com/hitode-project/hitode) 可以游玩，且播放 OP 画面正常也有声音，具体版本为 [0.2.6](https://github.com/hitode-project/hitode/releases/tag/v0.2.6)。
+> - **2026.11.8 更新**：使用 [Hitode](https://github.com/hitode-project/hitode) 可以游玩，且播放 OP 画面正常也有声音，具体验证版本为 [0.2.6](https://github.com/hitode-project/hitode/releases/tag/v0.2.6)。
 >   - 发生过一次闪退，原因不明。
 
 修改容器参数如下（加粗为非默认）：
@@ -348,3 +350,40 @@ _worker.js
 #### 问题原因
 
 Cloudflare 一开始将三个文件全部识别为静态资源，因此 `_worker.js` 没有工作；`.assetsignore` 使 Cloudflare 知道 `_worker.js` 并非静态资源，因此正常工作。至于使用 wrangler 是否为必要条件，暂未实验。
+
+## 安卓手机
+
+### 一加 13 同时按下超过 2 个触点导致触控失效
+
+#### 环境
+
+- 2026.12.21
+- 一加 13
+- Android 15
+- ColorOS 15
+
+#### 问题描述
+
+在大部分应用中，只要大于等于 3 个触点同时按下，所有触点会立刻失效，且在所有触点均离开屏幕之前任何新增触点也都失效，而如果先后按下三个触点（先按下一个或两个，再按下第三个，不同时），则没有问题。
+
+目前测试过的应用有问题的有 Google Maps、Arcaea、Via（浏览器），完全正常且符合预期的有 MultiTouch Test。
+
+设置中关于 `3` 和 `three` 的手势（如截屏、分屏等）均已关闭，在日常使用中三指同时长按屏幕或按下后滑动都没有任何手势触发。
+
+在开发者选项打开 Show taps 和 Pointer location 发现上述所有情况都是正常且符合预期的，比如同时按下三个触点，会显示有 3 个触点，且触点轨迹都正确显示。
+
+关闭全屏导航，改成三键导航，问题依然存在。
+
+#### 解决方案
+
+在 adb shell 或 root shell 执行以下命令即可。
+
+```bash
+settings put secure three_finger_flash_memory_enable 0
+```
+
+#### 问题原因
+
+`three_finger_flash_memory_enable` 是小布记忆（Breeno Memory）的底层开关，设计为三指触发，默认开启，且系统设置应用中不存在这一项。我之前三指没有触发是因为我没有同意过小布记忆的协议，但该设置无视协议默认开启。该命令的作用即为关闭该这项设置。
+
+另外在探究的过程中发现，该设置开启时，触发触点失效的触点放置时间间隔上限为 200 毫秒。
