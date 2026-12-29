@@ -1,8 +1,22 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import "./timeline.css";
 
 const DAY = 86_400_000;
 const ROW_HEIGHT = 38;
+const BAR_TOP_OFFSET = 5;
+const BAR_HEIGHT = 28;
+const BAR_CHROME_X = 16; // padding 7 * 2 + border 1 * 2
+const EXT_TOP_GAP = 5;
+const EXT_BOTTOM_GAP = 5;
+const EXT_LABEL_HEIGHT = 20;
+const EXT_LANE_GAP = 4;
+const EXT_LANE_HEIGHT = EXT_LABEL_HEIGHT + EXT_LANE_GAP;
+const EXT_HORIZONTAL_GAP = 0;
+const EXT_STEM_WIDTH = 2;
+const EXT_CHROME_X = 15; // padding 6 * 2 + border-left 2 + border-right 1
+const TABLE_LABEL_WIDTH = 58;
+const EXT_MERGE_MIN_OVERLAP = 2;
+const SHOW_FULL_NAMES_DEFAULT = true;
 const PALETTE = [
 	"#d1495b",
 	"#247ba0",
@@ -42,6 +56,212 @@ function positionInYear(timestamp, year, monthWidth) {
 	const start = Date.UTC(year, month, 1);
 	const end = Date.UTC(year, month + 1, 1);
 	return (month + (timestamp - start) / (end - start)) * monthWidth;
+}
+
+function getCanvasFont(element) {
+	const style = getComputedStyle(element);
+	return `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+}
+
+function createTextMeasurer(font, fallbackFontSize) {
+	const cache = new Map();
+	const canvas =
+		typeof document !== "undefined" ? document.createElement("canvas") : null;
+	const ctx = canvas?.getContext("2d") ?? null;
+	if (ctx && font) ctx.font = font;
+
+	return (text) => {
+		if (cache.has(text)) return cache.get(text);
+		let measured;
+		if (ctx && font) {
+			measured = ctx.measureText(text).width;
+		} else {
+			measured = 0;
+			for (const char of text) {
+				measured +=
+					char.codePointAt(0) > 0x2e7f
+						? fallbackFontSize
+						: fallbackFontSize * 0.58;
+			}
+		}
+		cache.set(text, measured);
+		return measured;
+	};
+}
+
+function layoutTrackItems(
+	trackItems,
+	{ minLeft, maxRight, measureMain, measureExt, showFullNames },
+) {
+	if (!showFullNames || !trackItems.length) {
+		return {
+			entries: trackItems.map((entry) => ({ ...entry, ext: null })),
+			extBandHeight: 0,
+			rowHeight: ROW_HEIGHT,
+		};
+	}
+
+	const overflowList = [];
+	for (const entry of trackItems) {
+		const mainTextWidth = measureMain(entry.item.name);
+		const availableWidth = Math.max(entry.barWidth - BAR_CHROME_X, 0);
+		if (mainTextWidth + 3 <= availableWidth) continue;
+
+		const labelWidth = measureExt(entry.item.name);
+		let labelLeft = entry.barLeft;
+		if (entry.barLeft + labelWidth > maxRight) {
+			labelLeft = Math.max(minLeft, maxRight - labelWidth);
+		}
+		const labelRight = labelLeft + labelWidth;
+		const stemX = Math.min(
+			Math.max(entry.barLeft, labelLeft),
+			labelRight - EXT_STEM_WIDTH,
+		);
+
+		overflowList.push({
+			key: entry.key,
+			workKey: `${entry.item.id}|${entry.item.name}`,
+			barLeft: entry.barLeft,
+			labelLeft,
+			labelRight,
+			labelWidth,
+			stemX,
+			hasOffsetStem: stemX > labelLeft,
+			lane: 0,
+			followers: [],
+			stemXs: [stemX],
+		});
+	}
+
+	if (!overflowList.length) {
+		return {
+			entries: trackItems.map((entry) => ({ ...entry, ext: null })),
+			extBandHeight: 0,
+			rowHeight: ROW_HEIGHT,
+		};
+	}
+
+	// 同作品且扩展区域水平重叠的时间段，共用最早时间段的标签
+	const anchorsByWork = new Map();
+	const mergedOverflowList = [];
+	const sortedByLeft = [...overflowList].sort(
+		(a, b) => a.barLeft - b.barLeft || a.labelLeft - b.labelLeft,
+	);
+
+	for (const candidate of sortedByLeft) {
+		let anchors = anchorsByWork.get(candidate.workKey);
+		if (!anchors) {
+			anchors = [];
+			anchorsByWork.set(candidate.workKey, anchors);
+		}
+
+		const anchor = anchors.find(
+			(kept) =>
+				candidate.labelLeft < kept.labelRight &&
+				candidate.labelRight > kept.labelLeft &&
+				candidate.barLeft >= kept.labelLeft &&
+				kept.labelRight - candidate.barLeft >= EXT_MERGE_MIN_OVERLAP,
+		);
+
+		if (anchor) {
+			const hasStem =
+				candidate.barLeft >= anchor.labelLeft &&
+				candidate.barLeft < anchor.labelRight;
+			const stemX = hasStem
+				? Math.min(candidate.barLeft, anchor.labelRight - EXT_STEM_WIDTH)
+				: 0;
+			anchor.followers.push({
+				key: candidate.key,
+				hasStem,
+				stemX,
+			});
+			if (hasStem) anchor.stemXs.push(stemX);
+		} else {
+			anchors.push(candidate);
+			mergedOverflowList.push(candidate);
+		}
+	}
+
+	// 从右向左分配扩展层，减少左侧垂直连接线穿过右侧标签的情况
+	mergedOverflowList.sort(
+		(a, b) =>
+			b.stemX - a.stemX ||
+			b.labelLeft - a.labelLeft ||
+			a.labelWidth - b.labelWidth,
+	);
+
+	const placed = [];
+	let maxLane = -1;
+	for (const candidate of mergedOverflowList) {
+		let lane = 0;
+		while (true) {
+			const hasConflict = placed.some((other) => {
+				if (other.lane === lane) {
+					return (
+						candidate.labelLeft < other.labelRight + EXT_HORIZONTAL_GAP &&
+						candidate.labelRight + EXT_HORIZONTAL_GAP > other.labelLeft
+					);
+				}
+				if (other.lane > lane) {
+					return other.stemXs.some(
+						(stemX) =>
+							candidate.labelLeft <
+								stemX + EXT_STEM_WIDTH + EXT_HORIZONTAL_GAP &&
+							candidate.labelRight + EXT_HORIZONTAL_GAP > stemX,
+					);
+				}
+				return false;
+			});
+			if (!hasConflict) break;
+			lane += 1;
+		}
+		candidate.lane = lane;
+		placed.push(candidate);
+		if (lane > maxLane) maxLane = lane;
+	}
+
+	const extMap = new Map();
+	for (const anchor of placed) {
+		const labelTopOffset =
+			ROW_HEIGHT + EXT_TOP_GAP + anchor.lane * EXT_LANE_HEIGHT;
+		const memberKeys = [
+			anchor.key,
+			...anchor.followers.map((follower) => follower.key),
+		];
+		extMap.set(anchor.key, {
+			isLabelOwner: true,
+			memberKeys,
+			labelLeft: anchor.labelLeft,
+			labelTopOffset,
+			hasStem: true,
+			stemX: anchor.stemX,
+			hasOffsetStem: anchor.hasOffsetStem,
+		});
+		for (const follower of anchor.followers) {
+			extMap.set(follower.key, {
+				isLabelOwner: false,
+				labelTopOffset,
+				hasStem: follower.hasStem,
+				stemX: follower.stemX,
+			});
+		}
+	}
+
+	const laneCount = maxLane + 1;
+	const extBandHeight =
+		EXT_TOP_GAP +
+		(laneCount - 1) * EXT_LANE_HEIGHT +
+		EXT_LABEL_HEIGHT +
+		EXT_BOTTOM_GAP;
+
+	return {
+		entries: trackItems.map((entry) => ({
+			...entry,
+			ext: extMap.get(entry.key) ?? null,
+		})),
+		extBandHeight,
+		rowHeight: ROW_HEIGHT + extBandHeight,
+	};
 }
 
 function prepareYearRows(items) {
@@ -212,6 +432,80 @@ function prepareItems(data) {
 	};
 }
 
+function TimelineEntry({
+	entry,
+	isActive,
+	isLabelActive,
+	onActivate,
+	onDeactivate,
+}) {
+	const { key, item, barLeft, barWidth, rowTop, ext } = entry;
+	const isCompact = barWidth <= BAR_CHROME_X;
+	const isSubBorder = barWidth < 2;
+	const barTop = rowTop + BAR_TOP_OFFSET;
+	const stemTop = barTop + BAR_HEIGHT - 2;
+	const labelTop = ext ? rowTop + ext.labelTopOffset : 0;
+	const stemHeight = ext?.hasStem ? labelTop + 2 - stemTop : 0;
+	const href = `#${encodeURIComponent(item.id)}`;
+	const flattenBottomLeft =
+		item.connectedLeft || (ext?.hasStem && ext.stemX === barLeft);
+
+	return (
+		<>
+			{ext?.hasStem && (
+				<span
+					className={`galgame-timeline__ext-stem${isActive ? " is-active" : ""}`}
+					aria-hidden="true"
+					style={{
+						left: ext.stemX,
+						top: stemTop,
+						height: stemHeight,
+						backgroundColor: item.color,
+					}}
+				/>
+			)}
+			<a
+				className={`no-styling galgame-timeline__item${isCompact ? " is-compact" : ""}${isActive ? " is-active" : ""}`}
+				href={href}
+				aria-label={isCompact ? item.name : undefined}
+				style={{
+					left: barLeft,
+					width: barWidth,
+					top: barTop,
+					backgroundColor: item.color,
+					borderInlineWidth: isSubBorder ? 0 : undefined,
+					borderTopLeftRadius: item.connectedLeft ? 0 : undefined,
+					borderBottomLeftRadius: flattenBottomLeft ? 0 : undefined,
+					borderTopRightRadius: item.connectedRight ? 0 : undefined,
+					borderBottomRightRadius: item.connectedRight ? 0 : undefined,
+				}}
+				onMouseEnter={() => onActivate(key, item)}
+				onMouseLeave={onDeactivate}
+				onFocus={() => onActivate(key, item)}
+				onBlur={onDeactivate}
+			>
+				<span>{item.name}</span>
+			</a>
+			{ext?.isLabelOwner && (
+				<a
+					className={`no-styling galgame-timeline__ext-label${ext.hasOffsetStem ? " has-offset-stem" : ""}${isLabelActive ? " is-active" : ""}`}
+					href={href}
+					tabIndex={-1}
+					style={{
+						left: ext.labelLeft,
+						top: labelTop,
+						"--ext-color": item.color,
+					}}
+					onMouseEnter={() => onActivate(key, item)}
+					onMouseLeave={onDeactivate}
+				>
+					{item.name}
+				</a>
+			)}
+		</>
+	);
+}
+
 export default function GalgameTimeline({ dataUrl }) {
 	const viewportRef = useRef(null);
 	const [monthWidth, setMonthWidth] = useState(120);
@@ -248,9 +542,14 @@ export default function GalgameTimeline({ dataUrl }) {
 }
 
 function TimelineContent({ data, viewportRef, monthWidth, setMonthWidth }) {
+	const mainProbeRef = useRef(null);
+	const extProbeRef = useRef(null);
 	const [scaleInput, setScaleInput] = useState(String(monthWidth));
 	const [layout, setLayout] = useState("table");
+	const [showFullNames, setShowFullNames] = useState(SHOW_FULL_NAMES_DEFAULT);
 	const [activeItem, setActiveItem] = useState(null);
+	const [activeKey, setActiveKey] = useState(null);
+	const [fontState, setFontState] = useState({ main: "", ext: "", version: 0 });
 	const { items, rowCount } = useMemo(() => prepareItems(data), [data]);
 	const yearRows = useMemo(() => prepareYearRows(items), [items]);
 	const start = monthStart(items[0].start);
@@ -260,7 +559,120 @@ function TimelineContent({ data, viewportRef, monthWidth, setMonthWidth }) {
 		totalDays / Math.round((end - start) / (DAY * 30.44));
 	const pixelsPerDay = monthWidth / averageMonthDays;
 	const width = totalDays * pixelsPerDay;
-	const tableWidth = 58 + 12 * monthWidth;
+	const tableWidth = TABLE_LABEL_WIDTH + 12 * monthWidth;
+
+	const [extWidths, setExtWidths] = useState(() => new Map());
+
+	const measurers = useMemo(() => {
+		const fallbackExt = createTextMeasurer(fontState.ext, 11.84);
+		return {
+			version: fontState.version,
+			main: createTextMeasurer(fontState.main, 12.48),
+			ext: (text) =>
+				extWidths.has(text)
+					? extWidths.get(text)
+					: Math.ceil(fallbackExt(text)) + EXT_CHROME_X,
+		};
+	}, [fontState, extWidths]);
+
+	const singleLayout = useMemo(() => {
+		const grouped = Array.from({ length: rowCount }, () => []);
+		for (const item of items) {
+			const adjStart = item.start + (item.connectedLeft ? DAY / 2 : 0);
+			const adjEnd = item.end - (item.connectedRight ? DAY / 2 : 0);
+			const barLeft = ((adjStart - start) / DAY) * pixelsPerDay;
+			const rawWidth = ((adjEnd - adjStart) / DAY) * pixelsPerDay;
+			grouped[item.row].push({
+				key: `${item.id}-${item.startDate}`,
+				item,
+				barLeft,
+				barWidth: Math.min(Math.max(rawWidth, 2), Math.max(width - barLeft, 0)),
+			});
+		}
+
+		let cursorTop = 0;
+		const entries = [];
+		const extBands = [];
+		const expand = showFullNames && layout === "single";
+		for (let r = 0; r < rowCount; r += 1) {
+			const rowResult = layoutTrackItems(grouped[r], {
+				minLeft: 0,
+				maxRight: width,
+				measureMain: measurers.main,
+				measureExt: measurers.ext,
+				showFullNames: expand,
+			});
+			for (const entry of rowResult.entries) {
+				entries.push({ ...entry, rowTop: cursorTop });
+			}
+			if (rowResult.extBandHeight > 0) {
+				extBands.push({
+					key: `single-ext-${r}`,
+					top: cursorTop + ROW_HEIGHT,
+					height: rowResult.extBandHeight,
+					hasRowBelow: r < rowCount - 1,
+				});
+			}
+			cursorTop += rowResult.rowHeight;
+		}
+		return { entries, extBands, height: cursorTop };
+	}, [
+		items,
+		rowCount,
+		start,
+		pixelsPerDay,
+		width,
+		measurers,
+		showFullNames,
+		layout,
+	]);
+
+	const tableLayout = useMemo(() => {
+		const expand = showFullNames && layout === "table";
+		return yearRows.map(({ year, segments, rowCount: tableRowCount }) => {
+			const grouped = Array.from({ length: tableRowCount }, () => []);
+			for (const item of segments) {
+				const left = positionInYear(item.renderSegmentStart, year, monthWidth);
+				const right = positionInYear(item.renderSegmentEnd, year, monthWidth);
+				const barLeft = TABLE_LABEL_WIDTH + left;
+				grouped[item.tableRow].push({
+					key: `${item.id}-${year}-${item.startDate}`,
+					item,
+					barLeft,
+					barWidth: Math.min(
+						Math.max(right - left, 2),
+						Math.max(tableWidth - barLeft, 0),
+					),
+				});
+			}
+
+			let cursorTop = 0;
+			const entries = [];
+			const extBands = [];
+			for (let r = 0; r < tableRowCount; r += 1) {
+				const rowResult = layoutTrackItems(grouped[r], {
+					minLeft: TABLE_LABEL_WIDTH,
+					maxRight: tableWidth,
+					measureMain: measurers.main,
+					measureExt: measurers.ext,
+					showFullNames: expand,
+				});
+				for (const entry of rowResult.entries) {
+					entries.push({ ...entry, rowTop: cursorTop });
+				}
+				if (rowResult.extBandHeight > 0) {
+					extBands.push({
+						key: `table-ext-${year}-${r}`,
+						top: cursorTop + ROW_HEIGHT,
+						height: rowResult.extBandHeight,
+						hasRowBelow: r < tableRowCount - 1,
+					});
+				}
+				cursorTop += rowResult.rowHeight;
+			}
+			return { year, entries, extBands, height: cursorTop };
+		});
+	}, [yearRows, monthWidth, tableWidth, measurers, showFullNames, layout]);
 
 	const months = [];
 	for (let cursor = start; cursor < end; cursor = addMonths(cursor, 1)) {
@@ -278,6 +690,67 @@ function TimelineContent({ data, viewportRef, monthWidth, setMonthWidth }) {
 		setScaleInput(String(monthWidth));
 	}, [monthWidth]);
 
+	useLayoutEffect(() => {
+		let active = true;
+
+		function updateMeasurements(forceBump) {
+			const mainProbe = mainProbeRef.current;
+			const extProbe = extProbeRef.current;
+			if (!mainProbe || !extProbe) return;
+
+			const main = getCanvasFont(mainProbe);
+			const ext = getCanvasFont(extProbe);
+			setFontState((prev) => {
+				if (!forceBump && prev.main === main && prev.ext === ext) return prev;
+				return { main, ext, version: prev.version + 1 };
+			});
+
+			const nextWidths = new Map();
+			for (const item of items) {
+				if (nextWidths.has(item.name)) continue;
+				extProbe.textContent = item.name;
+				const measuredWidth = extProbe.getBoundingClientRect().width;
+				if (measuredWidth > 0) nextWidths.set(item.name, measuredWidth);
+			}
+			extProbe.textContent = "";
+
+			setExtWidths((prev) => {
+				if (prev.size === nextWidths.size) {
+					let same = true;
+					for (const [name, width] of nextWidths) {
+						if (prev.get(name) !== width) {
+							same = false;
+							break;
+						}
+					}
+					if (same) return prev;
+				}
+				return nextWidths;
+			});
+		}
+
+		updateMeasurements(false);
+		if (document.fonts?.ready) {
+			document.fonts.ready.then(() => {
+				if (active) updateMeasurements(true);
+			});
+		}
+
+		return () => {
+			active = false;
+		};
+	}, [items]);
+
+	function handleActivate(key, item) {
+		setActiveKey(key);
+		setActiveItem(item);
+	}
+
+	function handleDeactivate() {
+		setActiveKey(null);
+		setActiveItem(null);
+	}
+
 	function changeScale(nextWidth) {
 		const viewport = viewportRef.current;
 		if (!Number.isFinite(nextWidth) || nextWidth < 1) return;
@@ -290,7 +763,7 @@ function TimelineContent({ data, viewportRef, monthWidth, setMonthWidth }) {
 			const nextContentWidth =
 				layout === "single"
 					? totalDays * (nextWidth / averageMonthDays)
-					: 58 + 12 * nextWidth;
+					: TABLE_LABEL_WIDTH + 12 * nextWidth;
 			viewport.scrollLeft =
 				centerRatio * nextContentWidth - viewport.clientWidth / 2;
 		});
@@ -304,26 +777,50 @@ function TimelineContent({ data, viewportRef, monthWidth, setMonthWidth }) {
 
 	return (
 		<section className="galgame-timeline" aria-label="Galgame 游玩时间轴">
+			<span
+				ref={mainProbeRef}
+				className="galgame-timeline__font-probe galgame-timeline__font-probe--bar"
+				aria-hidden="true"
+			/>
+			<span
+				ref={extProbeRef}
+				className="galgame-timeline__ext-label galgame-timeline__ext-probe"
+				aria-hidden="true"
+			/>
 			<div className="galgame-timeline__toolbar">
-				<fieldset
-					className="galgame-timeline__layout-switch"
-					aria-label="时间轴排版"
-				>
-					<button
-						type="button"
-						className={layout === "table" ? "is-active" : ""}
-						onClick={() => setLayout("table")}
+				<div className="galgame-timeline__controls">
+					<fieldset
+						className="galgame-timeline__layout-switch"
+						aria-label="时间轴排版"
 					>
-						表格
-					</button>
-					<button
-						type="button"
-						className={layout === "single" ? "is-active" : ""}
-						onClick={() => setLayout("single")}
-					>
-						单行
-					</button>
-				</fieldset>
+						<button
+							type="button"
+							className={layout === "table" ? "is-active" : ""}
+							onClick={() => setLayout("table")}
+						>
+							表格
+						</button>
+						<button
+							type="button"
+							className={layout === "single" ? "is-active" : ""}
+							onClick={() => setLayout("single")}
+						>
+							单行
+						</button>
+					</fieldset>
+					<label className="galgame-timeline__toggle">
+						<input
+							type="checkbox"
+							checked={showFullNames}
+							onChange={(event) => setShowFullNames(event.target.checked)}
+						/>
+						<span
+							className="galgame-timeline__toggle-track"
+							aria-hidden="true"
+						/>
+						<span>显示完整名称</span>
+					</label>
+				</div>
 				<label htmlFor="galgame-timeline-scale">时间轴尺度</label>
 				{/* biome-ignore lint/correctness/useUniqueElementIds: reason */}
 				<input
@@ -370,7 +867,7 @@ function TimelineContent({ data, viewportRef, monthWidth, setMonthWidth }) {
 				{layout === "single" ? (
 					<div
 						className="galgame-timeline__canvas"
-						style={{ width, height: 45 + rowCount * ROW_HEIGHT }}
+						style={{ width, height: 45 + singleLayout.height }}
 					>
 						<div className="galgame-timeline__axis">
 							{months.map((month) => (
@@ -385,8 +882,16 @@ function TimelineContent({ data, viewportRef, monthWidth, setMonthWidth }) {
 						</div>
 						<div
 							className="galgame-timeline__rows"
-							style={{ height: rowCount * ROW_HEIGHT }}
+							style={{ height: singleLayout.height }}
 						>
+							{singleLayout.extBands.map((band) => (
+								<div
+									className={`galgame-timeline__ext-band galgame-timeline__ext-band--single${band.hasRowBelow ? " has-row-below" : ""}`}
+									key={band.key}
+									style={{ top: band.top, height: band.height }}
+									aria-hidden="true"
+								/>
+							))}
 							{months.map((month) => (
 								<span
 									className="galgame-timeline__gridline"
@@ -394,41 +899,22 @@ function TimelineContent({ data, viewportRef, monthWidth, setMonthWidth }) {
 									style={{ left: month.left }}
 								/>
 							))}
-							{items.map((item) => {
-								const adjStart =
-									item.start + (item.connectedLeft ? DAY / 2 : 0);
-								const adjEnd = item.end - (item.connectedRight ? DAY / 2 : 0);
-								return (
-									<a
-										className="no-styling galgame-timeline__item"
-										href={`#${encodeURIComponent(item.id)}`}
-										key={`${item.id}-${item.startDate}`}
-										style={{
-											left: ((adjStart - start) / DAY) * pixelsPerDay,
-											width: Math.max(
-												((adjEnd - adjStart) / DAY) * pixelsPerDay,
-												2,
-											),
-											top: item.row * ROW_HEIGHT + 5,
-											backgroundColor: item.color,
-											borderTopLeftRadius: item.connectedLeft ? 0 : undefined,
-											borderBottomLeftRadius: item.connectedLeft
-												? 0
-												: undefined,
-											borderTopRightRadius: item.connectedRight ? 0 : undefined,
-											borderBottomRightRadius: item.connectedRight
-												? 0
-												: undefined,
-										}}
-										onMouseEnter={() => setActiveItem(item)}
-										onMouseLeave={() => setActiveItem(null)}
-										onFocus={() => setActiveItem(item)}
-										onBlur={() => setActiveItem(null)}
-									>
-										<span>{item.name}</span>
-									</a>
-								);
-							})}
+							{singleLayout.entries.map((entry) => (
+								<TimelineEntry
+									key={entry.key}
+									entry={entry}
+									isActive={activeKey === entry.key}
+									isLabelActive={
+										activeKey !== null &&
+										Boolean(
+											entry.ext?.isLabelOwner &&
+												entry.ext.memberKeys.includes(activeKey),
+										)
+									}
+									onActivate={handleActivate}
+									onDeactivate={handleDeactivate}
+								/>
+							))}
 						</div>
 					</div>
 				) : (
@@ -443,68 +929,54 @@ function TimelineContent({ data, viewportRef, monthWidth, setMonthWidth }) {
 									className="galgame-timeline__table-month"
 									// biome-ignore lint/suspicious/noArrayIndexKey: reason
 									key={month}
-									style={{ left: 58 + month * monthWidth, width: monthWidth }}
+									style={{
+										left: TABLE_LABEL_WIDTH + month * monthWidth,
+										width: monthWidth,
+									}}
 								>
 									{month + 1} 月
 								</div>
 							))}
 						</div>
-						{yearRows.map(({ year, segments, rowCount: tableRowCount }) => (
+						{tableLayout.map(({ year, entries, extBands, height }) => (
 							<div
 								className="galgame-timeline__year-row"
 								key={year}
-								style={{ height: tableRowCount * ROW_HEIGHT }}
+								style={{ height }}
 							>
 								<div className="galgame-timeline__year-label">{year}</div>
+								{extBands.map((band) => (
+									<div
+										className={`galgame-timeline__ext-band${band.hasRowBelow ? " has-row-below" : ""}`}
+										key={band.key}
+										style={{ top: band.top, height: band.height }}
+										aria-hidden="true"
+									/>
+								))}
 								{Array.from({ length: 13 }, (_, month) => (
 									<span
 										className="galgame-timeline__table-gridline"
 										// biome-ignore lint/suspicious/noArrayIndexKey: reason
 										key={month}
-										style={{ left: 58 + month * monthWidth }}
+										style={{ left: TABLE_LABEL_WIDTH + month * monthWidth }}
 									/>
 								))}
-								{segments.map((item) => {
-									const left = positionInYear(
-										item.renderSegmentStart,
-										year,
-										monthWidth,
-									);
-									const right = positionInYear(
-										item.renderSegmentEnd,
-										year,
-										monthWidth,
-									);
-									return (
-										<a
-											className="no-styling galgame-timeline__item"
-											href={`#${encodeURIComponent(item.id)}`}
-											key={`${item.id}-${year}`}
-											style={{
-												left: 58 + left,
-												width: Math.max(right - left, 2),
-												top: item.tableRow * ROW_HEIGHT + 5,
-												backgroundColor: item.color,
-												borderTopLeftRadius: item.connectedLeft ? 0 : undefined,
-												borderBottomLeftRadius: item.connectedLeft
-													? 0
-													: undefined,
-												borderTopRightRadius: item.connectedRight
-													? 0
-													: undefined,
-												borderBottomRightRadius: item.connectedRight
-													? 0
-													: undefined,
-											}}
-											onMouseEnter={() => setActiveItem(item)}
-											onMouseLeave={() => setActiveItem(null)}
-											onFocus={() => setActiveItem(item)}
-											onBlur={() => setActiveItem(null)}
-										>
-											<span>{item.name}</span>
-										</a>
-									);
-								})}
+								{entries.map((entry) => (
+									<TimelineEntry
+										key={entry.key}
+										entry={entry}
+										isActive={activeKey === entry.key}
+										isLabelActive={
+											activeKey !== null &&
+											Boolean(
+												entry.ext?.isLabelOwner &&
+													entry.ext.memberKeys.includes(activeKey),
+											)
+										}
+										onActivate={handleActivate}
+										onDeactivate={handleDeactivate}
+									/>
+								))}
 							</div>
 						))}
 					</div>

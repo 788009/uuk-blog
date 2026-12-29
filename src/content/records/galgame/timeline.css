@@ -1,10 +1,23 @@
 .galgame-timeline {
+	position: relative;
 	margin: 1.25rem 0 1.75rem;
 	border: 1px solid var(--line-divider);
 	border-radius: 8px;
 	background: var(--card-bg);
 	overflow: hidden;
 }
+
+.galgame-timeline__font-probe {
+	position: absolute;
+	visibility: hidden;
+	pointer-events: none;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.galgame-timeline__font-probe--bar { font-size: 0.78rem; font-weight: 600; }
 
 .galgame-timeline__status { margin: 1.25rem 0; color: var(--tw-prose-body); font-size: 0.875rem; }
 
@@ -18,12 +31,73 @@
 	font-size: 0.82rem;
 }
 
+.galgame-timeline__controls { display: flex; align-items: center; gap: 0.65rem; }
+
 .galgame-timeline__layout-switch { display: inline-flex; padding: 2px; border: 1px solid var(--line-divider); border-radius: 6px; background: var(--btn-regular-bg); }
 .galgame-timeline__layout-switch button { padding: 0.25rem 0.6rem; border: 0; border-radius: 4px; background: transparent; color: var(--tw-prose-body); cursor: pointer; }
 .galgame-timeline__layout-switch button.is-active { background: var(--card-bg); color: var(--tw-prose-headings); box-shadow: 0 1px 3px rgb(0 0 0 / 14%); }
 .galgame-timeline__layout-switch button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
 
-.galgame-timeline__toolbar input { width: 100%; accent-color: var(--primary); }
+.galgame-timeline__toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--tw-prose-body);
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+}
+
+.galgame-timeline__toggle input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.galgame-timeline__toggle-track {
+	position: relative;
+	width: 2rem;
+	height: 1.15rem;
+	flex: 0 0 auto;
+	box-sizing: border-box;
+	border: 1px solid var(--line-divider);
+	border-radius: 999px;
+	background: var(--btn-regular-bg);
+	transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.galgame-timeline__toggle-track::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: calc(1.15rem - 6px);
+	height: calc(1.15rem - 6px);
+	border-radius: 50%;
+	background: var(--tw-prose-body);
+	transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.galgame-timeline__toggle input:checked + .galgame-timeline__toggle-track {
+	border-color: var(--primary);
+	background: var(--primary);
+}
+
+.galgame-timeline__toggle input:checked + .galgame-timeline__toggle-track::after {
+	transform: translateX(0.85rem);
+	background: white;
+}
+
+.galgame-timeline__toggle input:focus-visible + .galgame-timeline__toggle-track {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
+.galgame-timeline__toolbar input[type="range"] { width: 100%; accent-color: var(--primary); }
 .galgame-timeline__scale-input { display: flex; align-items: center; gap: 0.35rem; color: var(--tw-prose-body); white-space: nowrap; }
 .galgame-timeline__scale-input input { width: 4.5rem; padding: 0.2rem 0.35rem; border: 1px solid var(--line-divider); border-radius: 4px; background: var(--card-bg); color: var(--tw-prose-body); font-variant-numeric: tabular-nums; }
 .galgame-timeline__detail { grid-column: 1 / -1; height: 2rem; display: flex; align-items: center; gap: 0.55rem; box-sizing: border-box; padding: 0.4rem 0.65rem; border-top: 1px solid var(--line-divider); border-radius: 4px; background: color-mix(in srgb, var(--card-bg) 92%, var(--primary)); color: var(--tw-prose-body); overflow: hidden; opacity: 0; }
@@ -69,6 +143,20 @@
 .galgame-timeline__rows { position: relative; background: color-mix(in srgb, var(--card-bg) 94%, var(--primary)); }
 .galgame-timeline__gridline { position: absolute; inset-block: 0; width: 1px; background: var(--line-divider); }
 
+.galgame-timeline__ext-band {
+	position: absolute;
+	left: 58px;
+	right: 0;
+	z-index: 0;
+	box-sizing: border-box;
+	border-top: 1px dashed var(--line-divider);
+	background: var(--card-bg);
+	pointer-events: none;
+}
+
+.galgame-timeline__ext-band--single { left: 0; }
+.galgame-timeline__ext-band.has-row-below { border-bottom: 1px solid var(--line-divider); }
+
 .galgame-timeline__item {
 	position: absolute;
 	z-index: 2;
@@ -89,8 +177,70 @@
 }
 
 .galgame-timeline__item span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.galgame-timeline__item:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.galgame-timeline__item span.galgame-timeline__sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.galgame-timeline__item.is-active { z-index: 3; filter: brightness(1.12); transform: translateY(-1px); }
 .galgame-timeline__item:focus-visible { outline: 2px solid var(--tw-prose-headings); outline-offset: 2px; }
+
+.galgame-timeline__ext-stem {
+	position: absolute;
+	z-index: 1;
+	width: 2px;
+	pointer-events: none;
+	opacity: 0.78;
+	transition: opacity 120ms ease;
+}
+
+.galgame-timeline__ext-stem.is-active { opacity: 1; }
+
+.galgame-timeline__ext-label {
+	position: absolute;
+	z-index: 2;
+	height: 20px;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	padding: 0 6px;
+	border: 1px solid color-mix(in srgb, var(--ext-color) 70%, transparent);
+	border-left: 2px solid var(--ext-color);
+	border-radius: 0 3px 3px 3px;
+	background: color-mix(in srgb, var(--ext-color) 18%, var(--card-bg));
+	color: var(--tw-prose-headings) !important;
+	font-size: 0.74rem;
+	font-weight: 500;
+	line-height: 18px;
+	white-space: nowrap;
+	text-decoration: none !important;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.galgame-timeline__ext-label.has-offset-stem { border-radius: 3px; }
+
+.galgame-timeline__ext-label.is-active {
+	z-index: 3;
+	border-color: var(--ext-color);
+	background: color-mix(in srgb, var(--ext-color) 30%, var(--card-bg));
+}
+
+.galgame-timeline__ext-probe {
+	--ext-color: transparent;
+	top: 0;
+	left: 0;
+	width: max-content;
+	max-width: none;
+	visibility: hidden;
+	pointer-events: none;
+}
 
 .galgame-timeline__table { position: relative; min-width: 100%; }
 .galgame-timeline__table-head { position: relative; height: 45px; border-bottom: 1px solid var(--line-divider); background: var(--card-bg); }
@@ -105,7 +255,7 @@
 
 @media (max-width: 640px) {
 	.galgame-timeline__toolbar { grid-template-columns: max-content 1fr; gap: 0.5rem 0.6rem; }
-	.galgame-timeline__layout-switch { grid-column: 1 / -1; justify-self: start; }
+	.galgame-timeline__controls { grid-column: 1 / -1; flex-wrap: wrap; }
 	.galgame-timeline__scale-input { grid-column: 2; }
 	.galgame-timeline__detail { height: 3.25rem; flex-wrap: wrap; gap: 0.2rem 0.5rem; }
 	.galgame-timeline__detail-date { width: 100%; margin-left: 1.2rem; }
@@ -114,3 +264,6 @@
 @media (any-hover: none) {
 	.galgame-timeline__detail { display: none; }
 }
+
+.galgame-timeline__item.is-compact { padding-inline: 0; }
+.galgame-timeline__item.is-compact span { display: none; }
