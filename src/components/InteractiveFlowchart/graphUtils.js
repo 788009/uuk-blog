@@ -18,7 +18,7 @@ export function extractGraphFromSvg(svgElement) {
 	const paths = svgElement.querySelectorAll(".edgePaths path[data-id]");
 	paths.forEach((path) => {
 		const dataId = path.getAttribute("data-id");
-		if (!dataId || !dataId.startsWith("L_")) return;
+		if (!dataId?.startsWith("L_")) return;
 
 		let fromNode = null;
 		let toNode = null;
