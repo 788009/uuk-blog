@@ -342,10 +342,12 @@ function prepareItems(data) {
 
 	const rawItems = data
 		.map((item) => {
+			const hasFinishDate = Boolean(item.finishDate);
 			const finishDate = item.finishDate || todayStr;
 			return {
 				...item,
 				finishDate,
+				hasFinishDate,
 				start: parseDate(item.startDate),
 				end: parseDate(finishDate) + DAY,
 			};
@@ -857,7 +859,8 @@ function TimelineContent({ data, viewportRef, monthWidth, setMonthWidth }) {
 							<strong>{activeItem.name}</strong>
 							<span className="galgame-timeline__detail-date">
 								{formatDateLabel(activeItem.startDate)}–
-								{formatDateLabel(activeItem.finishDate)}
+								{activeItem.hasFinishDate &&
+									formatDateLabel(activeItem.finishDate)}
 							</span>
 						</>
 					)}
